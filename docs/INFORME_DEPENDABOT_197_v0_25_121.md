@@ -4,6 +4,8 @@ El usuario pidió «mide el #197». Es el PR [#197](https://github.com/11Histori
 
 **Es solo una auditoría:** no fusiona, cierra ni comenta el PR, y no cambia el juego.
 
+> **Nota (5 de diciembre):** Dependabot cerró el #197 el 3 de diciembre sin fusionarlo y lo sustituyó por el [#199](https://github.com/11Historico/11historico.github.io/pull/199). Trae las mismas dos subidas, con `vitest` a la 5.1.2, y cuatro más, entre ellas `vite` 8.4.0, que compila el juego. Lo medido aquí no vale para el #199, que se mide aparte.
+
 ## Qué sube
 
 Las 2 son herramientas de desarrollo (`devDependencies`). Ninguna dependencia del juego cambia. El PR está sobre `main` actual (`bdd4de7`, ya con `zod` 4.6.7) y solo toca `package.json` y `package-lock.json`.
@@ -64,6 +66,6 @@ La única línea distinta en cada salida es el tiempo de compilación de Vite (�
 
 ## Qué propongo
 
-**Fusionar el #197.** Solo cambia herramientas, el juego publicado queda idéntico, la simulación da los mismos resultados y todas las comprobaciones pasan.
+**Fusionar el #197** (ya no se puede: ver la nota de arriba). Solo cambia herramientas, el juego publicado queda idéntico, la simulación da los mismos resultados y todas las comprobaciones pasan.
 - No necesita versión nueva del juego.
 - Después, en local, basta con `npm ci`.
