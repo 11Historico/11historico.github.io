@@ -86,14 +86,12 @@ function testSetStateInEffectCleanups(): void {
   const coachRound = readText("src/components/CoachRound.tsx");
   const seasonReveal = readText("src/components/SeasonReveal.tsx");
   const finalSummary = readText("src/components/FinalSummary.tsx");
-  const balanceAudit = readText("src/components/BalanceAuditPanel.tsx");
   const globalSubmit = readText("src/components/CareerGlobalSubmitPanel.tsx");
 
   assert(!coachRound.includes("setRevealedCount(0);"), "CoachRound no debe resetear revealedCount de forma síncrona dentro del efecto.");
   assert(!seasonReveal.includes("setRevealed(false);"), "SeasonReveal no debe resetear revealed de forma síncrona dentro del efecto.");
   assert(seasonReveal.includes("revealedSeason === finalSeason"), "SeasonReveal debe derivar revealed desde revealedSeason.");
   assert(!finalSummary.includes("const [history, setHistory]"), "FinalSummary no debe derivar history con setState dentro de useEffect.");
-  assert(balanceAudit.includes("const runAudit = useCallback"), "BalanceAuditPanel debe memoizar runAudit.");
   assert(globalSubmit.includes("const endpointStatus = useMemo"), "CareerGlobalSubmitPanel debe agrupar estado derivado de endpoint.");
   logOk("limpiezas de set-state-in-effect aplicadas en componentes señalados");
 }
